@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: .
+    container_name: letterboxd-backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build: .
+    container_name: letterboxd-frontend
+    command: streamlit run frontend/dashboard.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    environment:
+      - API_BASE_URL=http://backend:8000/api/analysis
+    ports:
+      - "8501:8501"
+    depends_on:
+      backend:
+        condition: service_healthy

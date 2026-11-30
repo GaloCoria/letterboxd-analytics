@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+.env
+data/*.db
+data/*.db-journal
+*.zip
+.vscode/
+.idea/

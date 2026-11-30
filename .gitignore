@@ -1,0 +1,26 @@
+# Entornos virtuales y Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Datos locales y bases SQLite
+data/*.db
+data/*.db-journal
+data/*.sqlite*
+*.zip
+
+# IDEs y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
